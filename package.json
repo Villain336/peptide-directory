@@ -1,0 +1,13 @@
+{
+  "name": "peptide-directory",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 3000",
+    "build": "astro build",
+    "postbuild": "node ./scripts/generate-sitemap.js",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^4.0.0"
+  }
+}

@@ -1,0 +1,23 @@
+---
+import Layout from '../components/Layout.astro';
+import BlogCard from '../components/BlogCard.astro';
+
+const postModules = import.meta.glob('../content/blog/*.md', { eager: true });
+const posts = Object.values(postModules)
+  .map((post) => post)
+  .sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date));
+---
+
+<Layout title="Blog | Peptide Directory" description="Expert insights on diabetes, weight loss, peptides, and medical referrals.">
+  <section class="section">
+    <div class="container">
+      <h1>Blog</h1>
+      <p>Articles designed to educate diabetic patients and weight loss clients while driving trust for your marketplace and referral services.</p>
+      <div class="grid cards">
+        {posts.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

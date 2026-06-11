@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Peak Health Clinic",
+    "type": "Diabetes Care Clinic",
+    "description": "Referral center for insulin management, glucose monitoring, and diabetic supply support.",
+    "location": "Austin, TX",
+    "link": "https://example.com/peak-health"
+  },
+  {
+    "name": "SlimPath Rx",
+    "type": "Weight Loss Referral",
+    "description": "Specializes in peptides, semaglutide coaching, and safe medication sourcing.",
+    "location": "Online",
+    "link": "https://example.com/slimpath"
+  },
+  {
+    "name": "Supply Exchange",
+    "type": "Medical Commodities Marketplace",
+    "description": "Buy and sell unused diabetes test strips, Ozempic, and other medical supplies.",
+    "location": "Remote",
+    "link": "https://example.com/supply-exchange"
+  }
+]

@@ -1,0 +1,31 @@
+---
+import Layout from '../../components/Layout.astro';
+const { slug } = Astro.params;
+const posts = import.meta.glob('../../content/blog/*.md', { eager: true });
+const postEntry = Object.values(posts).find((post) => post.frontmatter.slug === slug);
+
+if (!postEntry) {
+  throw new Error(`Blog post not found: ${slug}`);
+}
+const { frontmatter, default: Content } = postEntry;
+
+export async function getStaticPaths() {
+  const postModules = import.meta.glob('../../content/blog/*.md', { eager: true });
+  return Object.values(postModules).map((post) => ({
+    params: { slug: post.frontmatter.slug },
+  }));
+}
+---
+
+<Layout title={`${frontmatter.title} | Peptide Directory`} description={frontmatter.description}>
+  <section class="section">
+    <div class="container">
+      <article class="blog-post">
+        <p class="eyebrow">{frontmatter.category}</p>
+        <h1>{frontmatter.title}</h1>
+        <p class="post-meta">Published {frontmatter.date}</p>
+        <Content />
+      </article>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,51 @@
+---
+import Layout from '../components/Layout.astro';
+import Hero from '../components/Hero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import DirectoryCard from '../components/DirectoryCard.astro';
+import directory from '../data/directory.json';
+---
+
+<Layout title="Peptide Directory | Diabetes & Weight Loss Care" description="Landing page for diabetic patients, weight-loss clients, and medical resource partners.">
+  <Hero />
+
+  <section class="section">
+    <div class="container">
+      <h2>How we help</h2>
+      <div class="grid cards">
+        <FeatureCard title="Sell unused medication" description="Get fair offers for diabetes strips, Ozempic, and other unused medical supplies." />
+        <FeatureCard title="Buy safely" description="Connect with trusted sources for meds, peptides, and weight-loss support products." />
+        <FeatureCard title="Find clinics" description="Search clinics, referrals, and treatment partners focused on diabetes and weight loss." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2>Blog & resources</h2>
+          <p>Stay informed with guides on diabetes management, weight loss strategies, medication handling, and safe peptide use.</p>
+          <a class="button" href="/blog">Read the blog</a>
+        </div>
+        <div>
+          <h2>Directory highlights</h2>
+          <div class="directory-list">
+            {directory.slice(0, 3).map((item) => (
+              <DirectoryCard item={item} />
+            ))}
+          </div>
+          <a class="button button-secondary" href="/directory">View full directory</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-card">
+      <h2>Build a referral funnel and income stream</h2>
+      <p>Use our landing page, blog, and directory to attract clients, refer patients, and grow a multi-stream business for diabetic supplies, meds, and peptide support.</p>
+      <a class="button" href="/contact">Start a referral conversation</a>
+    </div>
+  </section>
+</Layout>

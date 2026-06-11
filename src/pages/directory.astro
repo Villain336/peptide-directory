@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+import DirectoryCard from '../components/DirectoryCard.astro';
+import directory from '../data/directory.json';
+---
+
+<Layout title="Directory | Peptide Directory" description="Browse clinics, referral partners, and trusted medical resources.">
+  <section class="section">
+    <div class="container">
+      <h1>Directory</h1>
+      <p>Find clinics, suppliers, and referral partners for diabetes supplies, Ozempic, peptides, and weight loss care.</p>
+      <div class="grid directory-grid">
+        {directory.map((item) => (
+          <DirectoryCard item={item} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

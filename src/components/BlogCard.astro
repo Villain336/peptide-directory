@@ -1,0 +1,8 @@
+<article class="card blog-card">
+  <a href={Astro.props.post.url}>
+    <p class="eyebrow">{Astro.props.post.frontmatter.category}</p>
+    <h3>{Astro.props.post.frontmatter.title}</h3>
+    <p>{Astro.props.post.frontmatter.description}</p>
+    <p class="card-meta">{Astro.props.post.frontmatter.date}</p>
+  </a>
+</article>
