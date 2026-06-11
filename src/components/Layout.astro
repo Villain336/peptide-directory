@@ -17,11 +17,26 @@ const { title, description } = Astro.props;
         <nav>
           <a href="/">Home</a>
           <a href="/blog">Blog</a>
+          <a href="/listings">Listings</a>
           <a href="/directory">Directory</a>
           <a href="/contact">Contact</a>
+          <a id="nav-account" href="/account" style="display: none;">Account</a>
+          <a id="nav-login" href="/login">Log In</a>
         </nav>
       </div>
     </header>
+
+    <script>
+      window.addEventListener('load', () => {
+        const token = localStorage.getItem('token');
+        const navLogin = document.getElementById('nav-login');
+        const navAccount = document.getElementById('nav-account');
+        if (token) {
+          navLogin.style.display = 'none';
+          navAccount.style.display = 'inline';
+        }
+      });
+    </script>
 
     <slot />
 

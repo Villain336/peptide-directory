@@ -1,0 +1,73 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="Register | Peptide Directory" description="Create an account to buy, sell, or refer in our marketplace.">
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 500px; margin: 0 auto;">
+        <h1>Create an account</h1>
+        <p>Get started buying, selling, or referring medical supplies and health products.</p>
+
+        <form id="register-form" class="contact-card">
+          <label>Full Name</label>
+          <input id="name" type="text" placeholder="John Doe" required />
+          
+          <label>Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+          
+          <label>Password</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+          
+          <label>Confirm Password</label>
+          <input id="confirm-password" type="password" placeholder="••••••••" required />
+          
+          <button id="submit-btn" type="button">Create Account</button>
+          
+          <p id="message" style="margin-top: 1rem;"></p>
+        </form>
+
+        <p style="text-align: center; margin-top: 1rem;">
+          Already have an account? <a href="/login" style="color: #2563eb;">Log in</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      const messageEl = document.getElementById('message');
+
+      if (password !== confirmPassword) {
+        messageEl.textContent = 'Passwords do not match.';
+        messageEl.style.color = '#dc2626';
+        return;
+      }
+
+      try {
+        const res = await fetch('/.netlify/functions/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          messageEl.textContent = 'Account created! Redirecting...';
+          messageEl.style.color = '#10b981';
+          localStorage.setItem('token', data.token);
+          setTimeout(() => (window.location.href = '/account'), 1500);
+        } else {
+          messageEl.textContent = data.error || 'Registration failed';
+          messageEl.style.color = '#dc2626';
+        }
+      } catch (e) {
+        messageEl.textContent = 'Network error: ' + e.message;
+        messageEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</Layout>

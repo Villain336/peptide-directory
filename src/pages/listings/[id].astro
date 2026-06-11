@@ -1,0 +1,46 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+
+<Layout title="Listing | Peptide Directory" description="View listing details.">
+  <section class="section">
+    <div class="container">
+      <div id="listing" style="max-width: 800px;">
+        <p>Loading listing...</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const id = window.location.pathname.split('/')[2];
+
+    async function loadListing() {
+      try {
+        const res = await fetch(`/.netlify/functions/listings/get?id=${id}`);
+        const data = await res.json();
+        const listingEl = document.getElementById('listing');
+
+        if (data.listing) {
+          const l = data.listing;
+          listingEl.innerHTML = `
+            <h1>${l.title}</h1>
+            <p class="eyebrow">${l.category} • ${l.type}</p>
+            <p>${l.description || 'No description provided'}</p>
+            <div style="margin: 2rem 0; padding: 1.5rem; background: #f0f9ff; border-radius: 0.75rem;">
+              <p><strong>Price:</strong> ${l.price ? '$' + l.price : 'Contact seller'}</p>
+              <p><strong>Quantity:</strong> ${l.quantity || 'N/A'} ${l.unit || ''}</p>
+            </div>
+            <a href="/listings" class="button">Back to listings</a>
+            <button onclick="alert('Contact feature coming soon!')" class="button button-secondary" style="margin-left: 1rem;">Contact Seller</button>
+          `;
+        } else {
+          listingEl.innerHTML = '<p>Listing not found.</p>';
+        }
+      } catch (e) {
+        document.getElementById('listing').innerHTML = '<p>Error loading listing: ' + e.message + '</p>';
+      }
+    }
+
+    loadListing();
+  </script>
+</Layout>

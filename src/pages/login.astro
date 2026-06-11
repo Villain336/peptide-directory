@@ -1,0 +1,59 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="Log In | Peptide Directory" description="Log in to your account.">
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 500px; margin: 0 auto;">
+        <h1>Log in</h1>
+        <p>Access your account to manage listings and transactions.</p>
+
+        <form id="login-form" class="contact-card">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+          
+          <label>Password</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+          
+          <button id="submit-btn" type="button">Log In</button>
+          
+          <p id="message" style="margin-top: 1rem;"></p>
+        </form>
+
+        <p style="text-align: center; margin-top: 1rem;">
+          Don't have an account? <a href="/register" style="color: #2563eb;">Sign up</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const messageEl = document.getElementById('message');
+
+      try {
+        const res = await fetch('/.netlify/functions/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          messageEl.textContent = 'Login successful! Redirecting...';
+          messageEl.style.color = '#10b981';
+          localStorage.setItem('token', data.token);
+          setTimeout(() => (window.location.href = '/account'), 1500);
+        } else {
+          messageEl.textContent = data.error || 'Login failed';
+          messageEl.style.color = '#dc2626';
+        }
+      } catch (e) {
+        messageEl.textContent = 'Network error: ' + e.message;
+        messageEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</Layout>

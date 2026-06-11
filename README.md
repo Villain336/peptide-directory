@@ -1,71 +1,102 @@
 # Peptide Directory
 
-A static-first landing page, blog, and directory for diabetic patients, weight loss clients, and medical resource referrals.
+A full-scale landing page, blog, and marketplace for diabetic patients, weight loss clients, and health practitioners to buy, sell, and refer medical supplies, medications, peptides, and clinic services.
 
-## Local development
+## Features (Phase 1 MVP)
+
+- **Landing Page**: Value propositions, features, CTA
+- **Blog**: Content marketing with dynamically generated post pages
+- **Directory**: Browse clinics, referral partners, and suppliers
+- **User Accounts**: Registration, login, dashboard
+- **Listings Marketplace**: Post items for sale (diabetes strips, medications, peptides), wanted ads, or referrals
+- **Contact Form**: Netlify Forms integration for inquiries
+- **Sitemap**: Auto-generated for SEO
+
+## Coming Next (Phase 2-5)
+
+- **Payments**: Stripe integration for transactions
+- **File Uploads**: Images and documents (S3/Netlify Blobs)
+- **KYC Verification**: Seller verification and age checks
+- **Admin Dashboard**: Content moderation and user management
+- **Search**: Full-text search with filtering
+- **Referral System**: Affiliate tracking and payouts
+- **Compliance**: Legal workflows for regulated products
+
+See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the full development roadmap.
+
+## Quick Start
+
+### Local Development
 
 Install dependencies:
 
 ```bash
-cd /home/thamphill02/peptide-directory
 npm install
 ```
 
-Start development server:
+Set up environment:
+
+```bash
+cp .env.example .env.local
+# Edit .env.local and add your database connection string
+```
+
+Start dev server:
 
 ```bash
 npm run dev
 ```
 
-Open http://127.0.0.1:3000 in your browser.
+Open http://localhost:3000
 
-## Build
+### Build for Production
 
 ```bash
 npm run build
 ```
 
-## Project structure
+## Deployment to Netlify
 
-- `src/pages` — landing page, blog, directory, contact
-- `src/components` — shared UI components
-- `src/content/blog` — markdown posts
-- `src/data` — directory listings
-- `public/global.css` — site styles
+1. Push repo to GitHub
+2. Create a new site in Netlify and connect to this repo
+3. Netlify auto-detects `netlify.toml` and deploys
+4. Set environment variables in Netlify Site Settings:
+   - `DATABASE_URL` (production Postgres)
+   - `STRIPE_SECRET_KEY`, `STRIPE_PUBLIC_KEY`, `STRIPE_WEBHOOK_SECRET`
+   - `JWT_SECRET` (random long string)
+   - Additional keys in `.env.example`
 
-## Deploying to Netlify
+## Project Structure
 
-1. Push this repository to GitHub (or GitLab/Bitbucket).
-2. In Netlify, create a new site and connect your repo.
-3. Set the build settings:
+- `src/pages` — landing page, blog, directory, listings, auth
+- `src/components` — shared UI components (Layout, Hero, Cards, etc.)
+- `src/content/blog` — markdown blog posts
+- `src/data` — JSON data sources (directory listings)
+- `netlify/functions` — serverless endpoints (auth, listings, payments, etc.)
+- `db/schema.sql` — PostgreSQL database schema
+- `public/` — static assets and sitemap
+- `scripts/` — build and automation scripts
 
-```bash
-Build command: npm run build
-Publish directory: dist
-```
+## Key Configuration Files
 
-4. (Optional) Install Netlify CLI and deploy from your machine:
+- `package.json` — dependencies and build scripts
+- `astro.config.mjs` — Astro configuration
+- `netlify.toml` — Netlify build and function settings
+- `tsconfig.json` — TypeScript configuration
+- `.env.example` — required environment variables template
 
-```bash
-npm install -g netlify-cli
-npx netlify deploy --prod --dir=dist
-```
+## Documentation
 
-After deploying, update the sitemap `public/sitemap.xml` hostnames to your production domain.
+- [IMPLEMENTATION.md](IMPLEMENTATION.md) — Full development roadmap, architecture, and deployment guide
+- [DB Schema](db/schema.sql) — Database tables and relationships
 
-### Netlify Forms
+## Important Notes
 
-The contact form is configured to use Netlify Forms. When you deploy to Netlify, submissions will be captured automatically. To test locally with Netlify CLI, run `npx netlify dev` and submit the form.
+⚠️ **Legal Compliance**: This marketplace handles medications and regulated products. Consult legal counsel before launching. See [IMPLEMENTATION.md](IMPLEMENTATION.md#compliance--legal) for compliance checklist.
 
-### Automated sitemap
+⚠️ **Secrets**: Never commit `.env.local` or `.env`. Use Netlify environment variables for production.
 
-This project generates `sitemap.xml` automatically after `npm run build` using `scripts/generate-sitemap.js`. To publish a production hostname, set the environment variable `SITE_URL` in Netlify build settings (for example `https://your-domain.com`) so the sitemap entries use your real domain.
+## Support
 
-### Netlify badge
-
-You can add a deploy-status badge to this README after creating the site in Netlify. Add the following (replace `<badge-id>` with your Netlify badge id):
-
-```
-![Netlify Status](https://api.netlify.com/api/v1/badges/<badge-id>/deploy-status)
-```
+For questions, check [IMPLEMENTATION.md](IMPLEMENTATION.md) — setup, architecture, troubleshooting.
 

@@ -7,6 +7,14 @@
     "postbuild": "node ./scripts/generate-sitemap.js",
     "preview": "astro preview"
   },
+  "dependencies": {
+    "pg": "^8.11.0",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "stripe": "^13.0.0",
+    "dotenv": "^16.0.0",
+    "node-fetch": "^2.6.6"
+  },
   "devDependencies": {
     "astro": "^4.0.0"
   }

@@ -1,0 +1,44 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="My Account | Peptide Directory" description="Manage your account and listings.">
+  <section class="section">
+    <div class="container">
+      <div style="display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; max-width: 1000px;">
+        <div>
+          <h2>Dashboard</h2>
+          <p id="user-info" style="color: #666;">Loading...</p>
+          <button id="logout-btn" style="margin-top: 1rem; padding: 0.75rem 1.5rem; background: #ef4444; color: white; border: none; border-radius: 0.5rem; cursor: pointer;">Log Out</button>
+        </div>
+
+        <div>
+          <h2>Quick Actions</h2>
+          <ul style="list-style: none; padding: 0; display: grid; gap: 1rem;">
+            <li><a href="/listings/create" style="display: block; padding: 1rem; background: #3b82f6; color: white; text-decoration: none; border-radius: 0.5rem; font-weight: 600;">+ Create Listing</a></li>
+            <li><a href="/listings" style="display: block; padding: 1rem; background: #10b981; color: white; text-decoration: none; border-radius: 0.5rem; font-weight: 600;">View All Listings</a></li>
+            <li><a href="/blog" style="display: block; padding: 1rem; background: #8b5cf6; color: white; text-decoration: none; border-radius: 0.5rem; font-weight: 600;">Blog & Resources</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    window.addEventListener('load', () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        window.location.href = '/login';
+        return;
+      }
+
+      const userInfo = document.getElementById('user-info');
+      userInfo.textContent = 'Welcome back! (Logged in with token: ' + token.slice(0, 20) + '...)';
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = '/';
+      });
+    });
+  </script>
+</Layout>

@@ -180,6 +180,11 @@ nav a:hover {
   border: 1px solid #cbd5e1;
   border-radius: 0.75rem;
   background: #f8fafc;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.contact-card select {
+  cursor: pointer;
 }
 .contact-card button {
   width: fit-content;
@@ -189,6 +194,11 @@ nav a:hover {
   color: white;
   border-radius: 9999px;
   cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+.contact-card button:hover {
+  background: #1d4ed8;
 }
 .site-footer {
   padding: 2rem 0;

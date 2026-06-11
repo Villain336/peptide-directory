@@ -1,0 +1,65 @@
+---
+import Layout from '../components/Layout.astro';
+import DirectoryCard from '../components/DirectoryCard.astro';
+---
+
+<Layout title="Listings | Peptide Directory" description="Browse all available listings.">
+  <section class="section">
+    <div class="container">
+      <h1>All Listings</h1>
+      <p>Browse diabetes supplies, medications, peptides, clinic referrals, and more.</p>
+
+      <div style="margin: 2rem 0; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <input id="search" type="text" placeholder="Search listings..." style="flex: 1; min-width: 200px; padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem;" />
+        <select id="category-filter" style="padding: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem;">
+          <option value="">All categories</option>
+          <option value="diabetes_strips">Diabetes Strips</option>
+          <option value="medications">Medications</option>
+          <option value="peptides">Peptides</option>
+          <option value="clinic_referral">Clinic Referral</option>
+        </select>
+      </div>
+
+      <div id="listings" class="grid directory-grid">
+        <p>Loading listings...</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    async function loadListings() {
+      const search = document.getElementById('search').value;
+      const category = document.getElementById('category-filter').value;
+      const listingsEl = document.getElementById('listings');
+
+      try {
+        let url = '/.netlify/functions/listings/list?status=approved';
+        if (category) url += '&category=' + encodeURIComponent(category);
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.listings && data.listings.length > 0) {
+          listingsEl.innerHTML = data.listings
+            .map((l) => `
+              <article class="card directory-card">
+                <h3>${l.title}</h3>
+                <p class="eyebrow">${l.category}</p>
+                <p>${l.description || 'No description'}</p>
+                <p class="card-meta">${l.price ? '$' + l.price : 'Contact for price'}</p>
+                <a class="small-link" href="/listings/${l.id}">View listing</a>
+              </article>
+            `)
+            .join('');
+        } else {
+          listingsEl.innerHTML = '<p>No listings found. Check back soon!</p>';
+        }
+      } catch (e) {
+        listingsEl.innerHTML = '<p>Error loading listings: ' + e.message + '</p>';
+      }
+    }
+
+    loadListings();
+    document.getElementById('category-filter').addEventListener('change', loadListings);
+  </script>
+</Layout>

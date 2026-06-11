@@ -1,0 +1,106 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+
+<Layout title="Create Listing | Peptide Directory" description="Post a listing to sell or refer.">
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 700px; margin: 0 auto;">
+        <h1>Create a Listing</h1>
+        <p>Post your item, service, or referral to the marketplace.</p>
+
+        <form id="listing-form" class="contact-card">
+          <label>Title *</label>
+          <input id="title" type="text" placeholder="e.g., Unused Diabetes Test Strips" required />
+          
+          <label>Category *</label>
+          <select id="category" required>
+            <option value="">Choose a category</option>
+            <option value="diabetes_strips">Diabetes Strips</option>
+            <option value="medications">Medications</option>
+            <option value="peptides">Peptides</option>
+            <option value="clinic_referral">Clinic Referral</option>
+            <option value="other">Other</option>
+          </select>
+          
+          <label>Type *</label>
+          <select id="type" required>
+            <option value="">Choose a type</option>
+            <option value="for_sale">For Sale</option>
+            <option value="wanted">Wanted</option>
+            <option value="referral">Referral</option>
+          </select>
+
+          <label>Description</label>
+          <textarea id="description" rows="4" placeholder="Describe what you're offering..."></textarea>
+          
+          <label>Price (optional)</label>
+          <input id="price" type="number" step="0.01" placeholder="e.g., 15.00" />
+          
+          <label>Quantity</label>
+          <input id="quantity" type="number" placeholder="e.g., 10" />
+          
+          <label>Unit (optional)</label>
+          <input id="unit" type="text" placeholder="e.g., boxes, units, sessions" />
+
+          <label style="display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem;">
+            <input id="agree" type="checkbox" required />
+            <span>I agree to the Terms of Service and Listing Policy</span>
+          </label>
+
+          <button id="submit-btn" type="button" style="margin-top: 1rem;">Post Listing</button>
+          
+          <p id="message" style="margin-top: 1rem;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        window.location.href = '/login';
+        return;
+      }
+
+      const title = document.getElementById('title').value;
+      const category = document.getElementById('category').value;
+      const type = document.getElementById('type').value;
+      const description = document.getElementById('description').value;
+      const price = document.getElementById('price').value;
+      const quantity = document.getElementById('quantity').value;
+      const unit = document.getElementById('unit').value;
+      const messageEl = document.getElementById('message');
+
+      if (!title || !category || !type) {
+        messageEl.textContent = 'Please fill in all required fields.';
+        messageEl.style.color = '#dc2626';
+        return;
+      }
+
+      try {
+        const res = await fetch('/.netlify/functions/listings/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token,
+          },
+          body: JSON.stringify({ title, category, type, description, price, quantity, unit }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          messageEl.textContent = 'Listing created! It will be reviewed and posted soon.';
+          messageEl.style.color = '#10b981';
+          setTimeout(() => (window.location.href = '/account'), 2000);
+        } else {
+          messageEl.textContent = data.error || 'Failed to create listing';
+          messageEl.style.color = '#dc2626';
+        }
+      } catch (e) {
+        messageEl.textContent = 'Network error: ' + e.message;
+        messageEl.style.color = '#dc2626';
+      }
+    });
+  </script>
+</Layout>
